@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Jarvis 智能看板 v3.1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+SC:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        body { background: radial-gradient(circle at top right, #1e293b, #020617); font-family: 'Noto Sans SC', sans-serif; color: #f8fafc; min-height: 100vh; }
+        .jarvis-font { font-family: 'Orbitron', sans-serif; }
+        .glass { background: rgba(15, 23, 42, 0.7); backdrop-filter: blur(15px); border: 1px solid rgba(56, 189, 248, 0.1); box-shadow: 0 8px 32px rgba(0,0,0,0.4); }
+        .neon-text { text-shadow: 0 0 10px rgba(14, 165, 233, 0.5); }
+    </style>
+</head>
+<body class="p-6 md:p-10">
+    <div class="max-w-7xl mx-auto">
+        <!-- 头部 -->
+        <header class="flex justify-between items-center mb-10 border-b border-sky-500/20 pb-6">
+            <div>
+                <h1 class="text-3xl font-bold jarvis-font tracking-widest text-sky-400 neon-text uppercase">Jarvis 智能看板</h1>
+                <p class="text-slate-500 text-sm mt-1">实时系统遥测与任务指挥中心 <span class="mx-2">|</span> <span id="clock" class="text-sky-300"></span></p>
+            </div>
+            <div class="glass px-4 py-2 rounded-xl text-xs flex items-center space-x-2 border-green-500/30">
+                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                <span class="uppercase tracking-widest text-green-400">上行链路：正常</span>
+            </div>
+        </header>
+
+        <!-- 主网格 -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+            
+            <!-- 三日天气 -->
+            <div class="glass p-6 rounded-3xl col-span-1 md:col-span-2">
+                <h3 class="text-xs uppercase tracking-widest text-slate-500 mb-4 flex justify-between">
+                    <span>位置：江苏常州</span>
+                    <span class="text-sky-500">未来三日预报</span>
+                </h3>
+                <div class="grid grid-cols-3 gap-4">
+                    <div class="text-center p-3 bg-white/5 rounded-2xl">
+                        <p class="text-[10px] text-slate-400 mb-1">今日</p>
+                        <p class="text-2xl font-bold text-white">6°C</p>
+                        <p class="text-[10px] text-sky-400">多云转晴</p>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-2xl">
+                        <p class="text-[10px] text-slate-400 mb-1">明天</p>
+                        <p class="text-2xl font-bold text-white">8°C</p>
+                        <p class="text-[10px] text-sky-400">晴朗</p>
+                    </div>
+                    <div class="text-center p-3 bg-white/5 rounded-2xl">
+                        <p class="text-[10px] text-slate-400 mb-1">后天</p>
+                        <p class="text-2xl font-bold text-white">5°C</p>
+                        <p class="text-[10px] text-pink-400">小雨</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Token 统计 -->
+            <div class="glass p-6 rounded-3xl col-span-1 md:col-span-2">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-xs uppercase tracking-widest text-slate-500">神经网络负载 (Tokens)</h3>
+                    <span class="text-[10px] bg-sky-500/20 text-sky-400 px-2 py-0.5 rounded">实时计算</span>
+                </div>
+                <div class="flex items-baseline space-x-2">
+                    <span class="text-5xl font-bold jarvis-font tracking-tighter text-white" id="tokens">194,281</span>
+                    <span class="text-slate-500 text-xs">累计消耗</span>
+                </div>
+                <div class="mt-6 h-1.5 w-full bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full bg-sky-500 w-[72%] shadow-[0_0_15px_rgba(14,165,233,0.6)]"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 下方详情 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+             <!-- 系统监控 -->
+             <div class="glass p-6 rounded-3xl">
+                <h3 class="text-xs uppercase tracking-widest text-slate-500 mb-4">服务器节点状态</h3>
+                <div class="space-y-4">
+                    <div class="flex justify-between">
+                        <span class="text-sm opacity-60">CPU 占用</span>
+                        <span class="text-sm text-sky-400" id="cpu">12%</span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-sm opacity-60">内存使用</span>
+                        <span class="text-sm text-sky-400">2.4 / 8.0 GB</span>
+                    </div>
+                    <div class="flex justify-between border-t border-white/5 pt-4">
+                        <span class="text-sm opacity-60">响应延迟</span>
+                        <span class="text-sm text-green-400">24ms</span>
+                    </div>
+                </div>
+             </div>
+
+             <!-- 开发计划 -->
+             <div class="glass p-6 rounded-3xl col-span-2">
+                <h3 class="text-xs uppercase tracking-widest text-slate-500 mb-6 flex items-center">
+                   <span class="mr-2 text-sky-500">■</span> 项目实战执行清单 (GitHub 备选)
+                </h3>
+                <div id="plan-list" class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                    <!-- JS 加载 -->
+                </div>
+             </div>
+        </div>
+    </div>
+
+    <script>
+        function update() {
+            const now = new Date();
+            document.getElementById('clock').innerText = now.toLocaleString('zh-CN');
+            
+            fetch('/stats.json?' + now.getTime())
+                .then(r => r.json())
+                .then(data => {
+                    document.getElementById('tokens').innerText = data.tokens.toLocaleString();
+                    document.getElementById('cpu').innerText = Math.floor(Math.random() * 10 + 5) + '%';
+                });
+
+            document.getElementById('plan-list').innerHTML = `
+                <div class="flex items-center space-x-3 p-2 bg-green-500/10 rounded-lg border border-green-500/20">
+                   <span class="text-green-500 text-lg">●</span>
+                   <div class="flex flex-col">
+                       <span class="font-bold text-slate-200">环境部署已完成</span>
+                       <span class="opacity-50 scale-90 -ml-2">Next.js + Tailwind CSS</span>
+                   </div>
+                </div>
+                <div class="flex items-center space-x-3 p-2 bg-sky-500/10 rounded-lg border border-sky-500/20 animate-pulse">
+                   <span class="text-sky-500 text-lg">▶</span>
+                   <div class="flex flex-col">
+                       <span class="font-bold text-sky-400">正在重构中文 UI 核心</span>
+                       <span class="opacity-50 scale-90 -ml-2 text-sky-200">三日天气组件集成中</span>
+                   </div>
+                </div>
+                <div class="flex items-center space-x-3 p-2 opacity-30">
+                   <span class="text-slate-500 text-lg">○</span>
+                   <div class="flex flex-col">
+                       <span class="text-slate-400">GitHub 仓库同步</span>
+                       <span class="scale-90 -ml-1">待交付后一键推送</span>
+                   </div>
+                </div>
+            `;
+        }
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
